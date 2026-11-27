@@ -32,7 +32,6 @@ namespace InfernalEclipseWeaponsDLC.Content.Items.Weapons.Bard
             Item.holdStyle = ItemHoldStyleID.HoldFront;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.autoReuse = true;
-            Item.noMelee = true;
 
             Item.shoot = ProjectileID.None;
             Item.UseSound = SoundID.Item35;
