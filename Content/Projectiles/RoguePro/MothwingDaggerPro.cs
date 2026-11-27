@@ -1,29 +1,16 @@
 ﻿using CalamityMod;
-using CalamityMod.Items;
-using CalamityMod.Items.Materials;
-using CalamityMod.Items.Weapons.Rogue;
-using CalamityMod.Projectiles.Rogue;
-using CalamityMod.Rarities;
-using InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using ThoriumMod;
-using ThoriumMod.Items.BossThePrimordials.Dream;
-using ThoriumMod.Items.HealerItems;
 
 namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
 {
     public class MothwingDaggerPro : ModProjectile
     {
         public new string LocalizationCategory => "Projectiles.Rogue";
-        public override string Texture => "InfernalEclipseWeaponsDLC/Content/Items/Weapons/Rogue/MothwingDagger";
-
         private static Texture2D TextureGlow;
         private static Texture2D TextureGlow2;
         public List<Vector2> OldPosition;
@@ -39,8 +26,8 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
 
         public override void SetDefaults()
         {
-            Projectile.width = 16;
-            Projectile.height = 16;
+            Projectile.width = 36;
+            Projectile.height = 54;
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.penetrate = -1;
@@ -48,8 +35,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
             Projectile.tileCollide = true;
             Projectile.timeLeft = 540;
 
-            // Make the sprite 1.5x larger visually
-            Projectile.scale = 1.5f;
+            //Projectile.scale = 1.5f;
 
             Projectile.extraUpdates = 3;
             TextureGlow ??= ModContent.Request<Texture2D>("InfernalEclipseWeaponsDLC/Content/Projectiles/MagicPro/StarScepter/StarScepterBolt_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
@@ -63,39 +49,18 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
         public override void AI()
         {
             Projectile.ai[0]++;
-
             
             if (Main.rand.NextBool(40))
             {
-                Dust.NewDust(
-                    Projectile.position + Projectile.velocity,
-                    Projectile.width,
-                    Projectile.height,
-                    DustID.GlowingMushroom,
-                    Projectile.velocity.X * 0.25f,
-                    Projectile.velocity.Y * 0.25f,
-                    75,
-                    Color.White,
-                   0.8f
-                );
+                Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.GlowingMushroom, Projectile.velocity.X * 0.25f, Projectile.velocity.Y * 0.25f, 75, Color.White, 0.8f);
             }
 
             if (Main.rand.NextBool(40))
             {
-                Dust.NewDust(
-                    Projectile.position + Projectile.velocity,
-                    Projectile.width,
-                    Projectile.height,
-                    DustID.Cloud,
-                    Projectile.velocity.X * 0.5f,
-                    Projectile.velocity.Y * 0.5f,
-                    75,
-                    Color.LightSeaGreen,
-                    0.9f
-                );
+                Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Cloud, Projectile.velocity.X * 0.5f, Projectile.velocity.Y * 0.5f, 75, Color.LightSeaGreen, 0.9f);
             }
 
-            // 🔹 Gentle homing logic
+            // Gentle homing logic
             float homingRange = 800f;
             float turnSpeed = 0.01f;
             NPC target = null;
@@ -132,7 +97,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
             OldPosition.Add(Projectile.Center);
             OldRotation.Add(Projectile.rotation);
 
-            if (OldPosition.Count > 30) // or fewer if you want a shorter trail
+            if (OldPosition.Count > 30)
             {
                 OldPosition.RemoveAt(0);
                 OldRotation.RemoveAt(0);
@@ -150,15 +115,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
                     randomDir.Normalize();
                     randomDir *= Main.rand.NextFloat(0.77f, 1.33f); // random launch speed
 
-                    Projectile.NewProjectile(
-                        Projectile.GetSource_FromThis(),
-                        Projectile.Center,
-                        randomDir,
-                        ModContent.ProjectileType<IlluminantBolt>(),
-                        Projectile.damage / 2,
-                        Projectile.knockBack / 2,
-                        Projectile.owner
-                    );
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, randomDir, ModContent.ProjectileType<IlluminantBolt>(), Projectile.damage / 2, Projectile.knockBack / 2, Projectile.owner);
                 }
             }
         }
@@ -170,37 +127,18 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
                 for (int w = 0; w < 3; w++)
                 {
                     Vector2 velocity = CalamityUtils.RandomVelocity(30, 30, 30);
-                    Projectile.NewProjectile(
-                        Projectile.GetSource_FromThis(),
-                        Projectile.Center,
-                        velocity,
-                        ModContent.ProjectileType<IlluminantBolt>(),
-                        Projectile.damage / 4,
-                        Projectile.knockBack / 4,
-                        Main.myPlayer,
-                        1f
-                    );
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<IlluminantBolt>(), Projectile.damage / 4, Projectile.knockBack / 4, Main.myPlayer, 1f);
                 }
             }
 
-            // 🔹 Random number of dusts between 1–3 for each type
+            // Random number of dusts between 1–3 for each type
             int mushCount = Main.rand.Next(2, 4);
             int cloudCount = Main.rand.Next(2, 4);
 
             for (int i = 0; i < mushCount; i++)
             {
                 float speedMult = Main.rand.NextFloat(0.8f, 2f);
-                int dustIndex = Dust.NewDust(
-                    Projectile.position + Projectile.velocity,
-                    Projectile.width,
-                    Projectile.height,
-                    DustID.GlowingMushroom,
-                    Projectile.velocity.X * 0.25f * speedMult,
-                    Projectile.velocity.Y * 0.25f * speedMult,
-                    75,
-                    Color.White,
-                    0.8f
-                );
+                int dustIndex = Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.GlowingMushroom, Projectile.velocity.X * 0.25f * speedMult, Projectile.velocity.Y * 0.25f * speedMult, 75, Color.White, 0.8f);
                 Main.dust[dustIndex].noGravity = true;
             }
 
@@ -242,12 +180,11 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
         {
             Player player = Main.player[Projectile.owner];
             SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+            Texture2D texture = Main.rand.NextBool() ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value : ModContent.Request<Texture2D>("InfernalEclipseWeaponsDLC/Content/Projectiles/RoguePro/MothwingDaggerPro2").Value;
 
             // --- Additive pass for glows ---
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, Main.DefaultSamplerState,
-                DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
+            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
 
             float colorMult = 1f;
             if (Projectile.timeLeft < 20)
@@ -265,30 +202,25 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
                 trailColor *= 0.03f * (i + 1) * colorMult;
 
                 Vector2 drawPosition2 = OldPosition[i] - Main.screenPosition;
-                spriteBatch.Draw(TextureGlow, drawPosition2, null, trailColor, OldRotation[i],
-                    TextureGlow.Size() * 0.5f, Projectile.scale * 0.8f, SpriteEffects.None, 0f);
+                spriteBatch.Draw(TextureGlow, drawPosition2, null, trailColor, OldRotation[i], TextureGlow.Size() * 0.5f, Projectile.scale * 0.8f, SpriteEffects.None, 0f);
             }
 
             // Main glow
             Vector2 drawPosition = Projectile.Center - Main.screenPosition;
             Color centerGlowColor = Color.Lerp(startColor, endColor, 0.5f) * (0.6f * colorMult);
-            spriteBatch.Draw(TextureGlow2, drawPosition, null, centerGlowColor, Projectile.ai[1],
-                TextureGlow2.Size() * 0.5f, Projectile.scale * 1.5f, SpriteEffects.None, 0f);
+            spriteBatch.Draw(TextureGlow2, drawPosition, null, centerGlowColor, Projectile.ai[1], TextureGlow2.Size() * 0.5f, Projectile.scale * 1.5f, SpriteEffects.None, 0f);
 
             // --- End additive pass ---
             spriteBatch.End();
 
             // --- Normal alpha pass for base sprite ---
-            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState,
-                DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
+            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
 
             // Draw the base projectile normally (non-glowing)
-            spriteBatch.Draw(texture, drawPosition, null, lightColor, Projectile.rotation,
-                texture.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0f);
+            spriteBatch.Draw(texture, drawPosition, null, lightColor, Projectile.rotation, texture.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0f);
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState,
-                DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
+            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
 
             return false;
         }

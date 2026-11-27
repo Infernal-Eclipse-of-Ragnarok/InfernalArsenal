@@ -16,8 +16,8 @@ namespace InfernalEclipseWeaponsDLC.Content.Items.Weapons.Rogue
     {
         public override void SetDefaults()
         {
-            Item.width = 32;
-            Item.height = 36;
+            Item.width = 42;
+            Item.height = 62;
             Item.damage = 27;
             Item.noMelee = true;
             Item.noUseGraphic = true;
