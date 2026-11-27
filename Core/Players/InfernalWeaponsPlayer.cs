@@ -433,7 +433,7 @@ namespace InfernalEclipseWeaponsDLC.Core.NewFolder
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             if (shadowDiamondRing)
-                modifiers.CritDamage += 4;
+                modifiers.CritDamage.Flat += 4;
         }
 
         public static void InflictRandomDebuff(NPC target)
