@@ -15,14 +15,14 @@ using ThoriumMod.Projectiles.Bard;
 
 namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
 {
-    public class GlowstringBeam : ModProjectile
+    public class GlowstringBeam : BardProjectile
     {
         public override string Texture => "CalamityMod/ExtraTextures/Lasers/UltimaRayMid";
+        public override BardInstrumentType InstrumentType => BardInstrumentType.String;
 
-        // --- Easy-to-edit offset from projectile centers ---
         private const float BeamOffset = 12f; // pixels from projectile center
 
-        public override void SetDefaults()
+        public override void SetBardDefaults()
         {
             Projectile.width = 2;
             Projectile.height = 2;

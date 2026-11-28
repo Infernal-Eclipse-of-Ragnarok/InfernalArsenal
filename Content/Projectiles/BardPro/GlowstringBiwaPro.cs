@@ -2,17 +2,21 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using ThoriumMod;
+using ThoriumMod.Projectiles.Bard;
 
 namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
 {
     [JITWhenModsEnabled("ThoriumMod")]
     [ExtendsFromMod("ThoriumMod")]
-    public class GlowstringBiwaPro : ModProjectile
+    public class GlowstringBiwaPro : BardProjectile
     {
         public override string Texture => "InfernalEclipseWeaponsDLC/Assets/Textures/Light";
+        public override BardInstrumentType InstrumentType => BardInstrumentType.String;
 
         public override void SetStaticDefaults()
         {
@@ -23,7 +27,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2; // smooth trailing
         }
 
-        public override void SetDefaults()
+        public override void SetBardDefaults()
         {
             Projectile.width = 14;
             Projectile.height = 14;
@@ -37,7 +41,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
             Projectile.localNPCHitCooldown = 80;
         }
 
-        public int TileBounces = 2;
+        public int TileBounces;
 
         //private Vector2 originalVelocity; // store the base velocity
         private bool storedVelocity = false; // flag to store velocity once
@@ -45,6 +49,11 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
         private float oscillationTimer = 0f; // per projectile
 
         private float originalSpeed; // store magnitude of initial velocity
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            TileBounces = 2 + Main.player[Projectile.owner].GetModPlayer<ThoriumPlayer>().bardBounceBonus;
+        }
 
         public override void AI()
         {

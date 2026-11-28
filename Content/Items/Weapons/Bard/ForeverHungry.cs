@@ -94,6 +94,11 @@ namespace InfernalEclipseWeaponsDLC.Content.Items.Weapons.Bard
             Projectile.friendly = true;
         }
 
+        public override void OnSpawn(IEntitySource source)
+        {
+            TileBounces = 2 + Main.player[Projectile.owner].GetModPlayer<ThoriumPlayer>().bardBounceBonus;
+        }
+
         public override void AI()
         {
             Projectile.rotation = Projectile.velocity.ToRotation() + MathF.PI;

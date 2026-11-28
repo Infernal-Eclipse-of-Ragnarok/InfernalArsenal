@@ -4,6 +4,7 @@ using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -41,6 +42,11 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 40;
+        }
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            TileBounces = 0 + Main.player[Projectile.owner].GetModPlayer<ThoriumPlayer>().bardBounceBonus;
         }
 
         public override void AI()

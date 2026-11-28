@@ -12,7 +12,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
     [ExtendsFromMod("ThoriumMod")]
     public class JollyTunePro : BardProjectile
     {
-        public override BardInstrumentType InstrumentType => BardInstrumentType.Wind;
+        public override BardInstrumentType InstrumentType => BardInstrumentType.Brass;
 
         private const int TrailLength = 10;
         public const float OrbitRadius = 80f;

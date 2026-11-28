@@ -10,6 +10,7 @@ using Terraria.ModLoader;
 using Terraria;
 using ThoriumMod;
 using ThoriumMod.Projectiles.Bard;
+using Terraria.DataStructures;
 
 namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
 {
@@ -20,7 +21,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
         List<Vector2> _segPositions = [];
         List<Vector2> _segVels = [];
 
-        const int BOUNCE_MAX = 3;
+        public int BOUNCE_MAX = 3;
         const int SEG_MAX = 5;
         const float SEG_DIST = 12f; // distance between segments
         const float SEG_DRAG = 0.92f; // how much segments resist movement
@@ -74,6 +75,11 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
         {
             hitbox.X -= 10;
             hitbox.Y -= 10;
+        }
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            BOUNCE_MAX = 3 + Main.player[Projectile.owner].GetModPlayer<ThoriumPlayer>().bardBounceBonus;
         }
         public override void AI()
         {

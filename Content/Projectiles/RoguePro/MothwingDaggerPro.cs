@@ -104,7 +104,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
             }
 
 
-            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.ToRadians(90f);
+            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.ToRadians(65f);
 
             if (Projectile.Calamity().stealthStrike)
             {
