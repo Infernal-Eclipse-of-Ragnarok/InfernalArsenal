@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -26,8 +27,8 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
 
         public override void SetDefaults()
         {
-            Projectile.width = 36;
-            Projectile.height = 54;
+            Projectile.width = 54;
+            Projectile.height = 36;
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.penetrate = -1;
@@ -44,6 +45,11 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
             OldRotation = new List<float>();
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
+        }
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            Projectile.localAI[0] = Main.rand.Next(2);
         }
 
         public override void AI()
@@ -180,7 +186,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RoguePro
         {
             Player player = Main.player[Projectile.owner];
             SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D texture = Main.rand.NextBool() ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value : ModContent.Request<Texture2D>("InfernalEclipseWeaponsDLC/Content/Projectiles/RoguePro/MothwingDaggerPro2").Value;
+            Texture2D texture = Projectile.localAI[0] == 0 ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value : ModContent.Request<Texture2D>("InfernalEclipseWeaponsDLC/Content/Projectiles/RoguePro/MothwingDaggerPro2").Value;
 
             // --- Additive pass for glows ---
             spriteBatch.End();

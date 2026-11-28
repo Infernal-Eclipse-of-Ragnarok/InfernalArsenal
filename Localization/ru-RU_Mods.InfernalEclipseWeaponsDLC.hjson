@@ -1055,6 +1055,18 @@ Items: {
 			Additionally your weapon releases cataclysm lightning that inflicts radiation
 			''' */
 	}
+
+	TheCompleteSet: {
+		// DisplayName: The Complete Set
+		/* Tooltip:
+			'''
+			10% increased thrower damage
+			10% increased thrower weapon velocity
+			[TEMP]
+			Removes all exhaustion from using thrower weapons
+			''' */
+		// DuplicationTooltip: "{0}% of your thrower damage is duplicated"
+	}
 }
 
 ItemTooltip: {

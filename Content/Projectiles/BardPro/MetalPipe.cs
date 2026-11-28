@@ -14,8 +14,6 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
 {
     public class MetalPipe : BardProjectile
     {
-        //public override string Texture => "ThoriumRework/Items/ConcussiveInstrument";
-
         public override BardInstrumentType InstrumentType => BardInstrumentType.Percussion;
 
         public override void SetStaticDefaults()
@@ -83,7 +81,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
                 PositionInWorld = Projectile.Center
             }, new int?(Projectile.owner));
 
-            SoundEngine.PlaySound(new SoundStyle("InfernalEclipseWeaponsDLC/Assets/Sounds/MetalPipe") { Volume = 10f }, new Vector2?(Projectile.position));
+            SoundEngine.PlaySound(new SoundStyle("InfernalEclipseWeaponsDLC/Assets/Sounds/MetalPipe") { Volume = 9f }, new Vector2?(Projectile.position));
             Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Ash, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100, Color.White, 1.2f);
         }
 
@@ -109,7 +107,13 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
             return false;
         }
 
-        public override bool? CanHitNPC(NPC target) => new bool?(Projectile.ai[0] < 0.0 || target.whoAmI != (double)Projectile.ai[0]);
+        public override bool? CanHitNPC(NPC target)
+        {
+            if (Projectile.ai[0] >= 0f && target.whoAmI == (int)Projectile.ai[0])
+                return false;
+
+            return null;
+        }
 
         public override void BardOnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {

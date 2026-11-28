@@ -10,6 +10,7 @@ using InfernalEclipseWeaponsDLC.Utilities;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -18,7 +19,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using ThoriumMod;
 using ThoriumMod.Buffs;
-using ThoriumMod.Items.BardItems;
 using ThoriumMod.Items.Donate;
 using ThoriumMod.Projectiles;
 using ThoriumMod.Utilities;
@@ -54,6 +54,10 @@ namespace InfernalEclipseWeaponsDLC.Core.NewFolder
         public bool hideHeraldryVisual;
         public bool hasWarbanner;
         public bool shadowDiamondRing;
+        public bool completeSet;
+        private int? previousHeldItemType;
+        private int? previousHeldItemPrefix = null;
+        public bool? previousHeldItemOriginalExhaustion;
 
         public float heraldryDamageMult = 0f;
         public float heraldyBuffFromOther = 0f;
@@ -110,6 +114,7 @@ namespace InfernalEclipseWeaponsDLC.Core.NewFolder
             perennialShield = false;
             marniteHoverboots = false;
             shadowDiamondRing = false;
+            completeSet = false;
 
             if (annihilationBonusShotTimeLeft > 0)
                 annihilationBonusShotTimeLeft--;
@@ -219,30 +224,42 @@ namespace InfernalEclipseWeaponsDLC.Core.NewFolder
 
         public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            object result = ModLoader.GetMod("ThoriumMod").Call("IsBardProjectile", proj);
-
-            bool concus = false;
-
-            if (ModLoader.TryGetMod("ThoriumRework", out Mod helheim))
+            if (ModLoader.TryGetMod("ThoriumMod", out Mod thorium))
             {
-                if (proj.ModProjectile != null && proj.ModProjectile.Mod.Name == "ThoriumRework" && proj.ModProjectile.Name == "ConcussiveInstrument")
+                if (proj.CountsAsClass(DamageClass.Throwing) && !ThoriumHelper.IsProjFromThrowerTechnique(proj))
                 {
-                    concus = true;
+                    int dupedDamage = 0;
+                    if (completeSet)
+                        dupedDamage = (int)(proj.damage * (ModLoader.HasMod("RagnarokMod") ? 0.2 : 0.3));
+                    if (dupedDamage > 0)
+                        Projectile.NewProjectile(proj.GetSource_OnHit(target), target.Center, Vector2.Zero, thorium.Find<ModProjectile>("ThrowingGuideFollowup").Type, dupedDamage, 0f, proj.owner, target.whoAmI);
                 }
-            }
-            else
-            {
-                concus = false;
-            }
 
-            if (result is ValueTuple<bool, byte> valueTuple && valueTuple.Item1)
-            {
-                if (godsPitch && !concus)
+                object result = thorium.Call("IsBardProjectile", proj);
+
+                bool concus = false;
+                bool hasLoudener = false;
+
+                if (ModLoader.HasMod("ThoriumRework"))
                 {
-                    int metalPipe = ModContent.ProjectileType<MetalPipe>();
-                    if (metalPipe != proj.type && Main.myPlayer == Player.whoAmI)
+                    if (proj.ModProjectile != null && proj.ModProjectile.Mod.Name == "ThoriumRework" && proj.ModProjectile.Name == "ConcussiveInstrument")
                     {
-                        NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, Projectile.NewProjectile(proj.GetSource_OnHit(target), target.Center, new Vector2(target.position.X - target.oldPosition.X, -16f), metalPipe, (hit.Damage + damageDone) / 3, proj.knockBack, proj.owner, target.whoAmI, 0.0f, 0.0f), 0.0f, 0.0f, 0.0f, 0, 0, 0);
+                        concus = true;
+                    }
+
+                    hasLoudener = HelheimHelper.hasLoudenerEquiped(Player);
+                }
+                else concus = false;
+
+                if (result is ValueTuple<bool, byte> valueTuple && valueTuple.Item1)
+                {
+                    if (godsPitch && !concus)
+                    {
+                        int metalPipe = ModContent.ProjectileType<MetalPipe>();
+                        if (metalPipe != proj.type && Player.ownedProjectileCounts[metalPipe] < (hasLoudener ? 9 : 7) && Main.myPlayer == Player.whoAmI)
+                        {
+                            NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, Projectile.NewProjectile(proj.GetSource_OnHit(target), target.Center, new Vector2(target.position.X - target.oldPosition.X, -16f), metalPipe, (hit.Damage + damageDone) / 3, proj.knockBack, proj.owner, target.whoAmI, 0.0f, 0.0f), 0.0f, 0.0f, 0.0f, 0, 0, 0);
+                        }
                     }
                 }
             }
@@ -373,7 +390,7 @@ namespace InfernalEclipseWeaponsDLC.Core.NewFolder
                         bool heart = TrySpawnPickup(ItemID.Heart);
                         bool star = TrySpawnPickup(ItemID.Star);
                         bool note = false;
-                        if (ModLoader.TryGetMod("ThoriumMod", out Mod thorium) && thorium.TryFind("InspirationNote", out ModItem inspNote))
+                        if (thorium != null && thorium.TryFind("InspirationNote", out ModItem inspNote))
                         {
                             note = TrySpawnPickup(inspNote.Type);
                         }
@@ -706,6 +723,73 @@ namespace InfernalEclipseWeaponsDLC.Core.NewFolder
             // 10 ticks between each missile.
             if (nukeWhistleMissilesRemaining > 0)
                 nukeWhistleMissileTimer = nukeWhistleMissileSetTimer;
+        }
+
+        public override void UpdateEquips()
+        {
+            Item heldItem = Player.HeldItem;
+
+            bool heldItemChanged = previousHeldItemType == null || previousHeldItemPrefix == null || heldItem.type != previousHeldItemType || heldItem.prefix != previousHeldItemPrefix;
+
+            if (heldItemChanged)
+            {
+                RestoreExhaustion();
+
+                previousHeldItemType = heldItem.type;
+                previousHeldItemPrefix = heldItem.prefix;
+                previousHeldItemOriginalExhaustion = null;
+            }
+
+            if (completeSet)
+            {
+                if (heldItem.IsAir || heldItem.ModItem == null)
+                    return;
+
+                ModItem modItem = heldItem.ModItem;
+
+                if (modItem.Mod?.Name == "ThoriumMod" || modItem.Mod?.Name == "Consolaria" || modItem.Mod?.Name == "SOTSBardHealer")
+                {
+                    var field = modItem.GetType().GetField("isThrowerNon", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (field != null)
+                    {
+                        bool currentValue = (bool)field.GetValue(modItem);
+
+                        previousHeldItemOriginalExhaustion ??= currentValue;
+
+                        if (currentValue)
+                        {
+                            field.SetValue(modItem, false); // Disable exhaustion
+                        }
+                    }
+                }
+            }
+            else
+            {
+                RestoreExhaustion();
+            }
+        }
+
+        private void RestoreExhaustion()
+        {
+            if (previousHeldItemOriginalExhaustion == null)
+                return;
+
+            for (int i = 0; i < Player.inventory.Length; i++)
+            {
+                Item item = Player.inventory[i];
+                if (!item.IsAir && item.type == previousHeldItemType && item.prefix == previousHeldItemPrefix && item.ModItem != null && item.ModItem.Mod?.Name == "ThoriumMod")
+                {
+                    var field = item.ModItem.GetType().GetField("isThrowerNon", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (field != null)
+                    {
+                        field.SetValue(item.ModItem, previousHeldItemOriginalExhaustion);
+                    }
+
+                    break;
+                }
+            }
+
+            previousHeldItemOriginalExhaustion = null;
         }
 
         public override void PostUpdateEquips()

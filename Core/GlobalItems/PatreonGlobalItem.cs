@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using System;
+using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -19,9 +20,12 @@ namespace InfernalEclipseWeaponsDLC.Core.GlobalItems
 
             if (ModLoader.TryGetMod("FargowiltasSouls", out Mod fargos))
             {
-                if (item.type == fargos.Find<ModItem>("DevianttStarterBag").Type)
+                if (fargos.Version >= Version.Parse("1.8"))
                 {
-                    AddPatreonItemsToStarterBag(item, itemLoot);
+                    if (item.type == fargos.Find<ModItem>("DevianttStarterBag").Type)
+                    {
+                        AddPatreonItemsToStarterBag(item, itemLoot);
+                    }
                 }
             }
         }

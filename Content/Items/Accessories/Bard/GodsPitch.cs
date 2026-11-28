@@ -7,10 +7,13 @@ using Terraria.ModLoader;
 using ThoriumMod;
 using ThoriumMod.Items;
 using ThoriumMod.Items.BardItems;
+using ThoriumMod.Items.Darksteel;
 using ThoriumMod.Utilities;
 
 namespace InfernalEclipseWeaponsDLC.Content.Items.Accessories.Bard
 {
+    [JITWhenModsEnabled("ThoriumMod")]
+    [ExtendsFromMod("ThoriumMod")]
     [AutoloadEquip(EquipType.Face)]
     public class GodsPitch : BardItem
     {
@@ -73,13 +76,6 @@ namespace InfernalEclipseWeaponsDLC.Content.Items.Accessories.Bard
                 .AddIngredient<TunePlayerDamageReduction>()
                 .AddIngredient<TunePlayerLifeRegen>()
                 .AddIngredient<TunePlayerMovementSpeed>();
-                
-
-            if (ModLoader.TryGetMod("ThoriumRework", out Mod helheim))
-            {
-                if (helheim.TryFind("ConcussiveInstrument", out ModItem cInstrument))
-                    recipe.AddIngredient(cInstrument.Type);
-            }
 
             if (Calamity != null)
             {
@@ -90,6 +86,18 @@ namespace InfernalEclipseWeaponsDLC.Content.Items.Accessories.Bard
             {
                 recipe.AddIngredient(ItemID.LunarBar, 5);
                 recipe.AddTile(TileID.LunarCraftingStation);
+            }
+
+            if (ModLoader.TryGetMod("ThoriumRework", out Mod helheim))
+            {
+                if (helheim.TryFind("ConcussiveInstrument", out ModItem cInstrument))
+                    recipe.AddIngredient(cInstrument.Type);
+            }
+            else
+            {
+                recipe.AddRecipeGroup(RecipeGroupID.Wood, 5);
+                recipe.AddRecipeGroup(RecipeGroupID.IronBar, 5);
+                recipe.AddIngredient<SmoothCoal>(2);
             }
 
             recipe.Register();
