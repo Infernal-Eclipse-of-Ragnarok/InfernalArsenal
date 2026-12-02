@@ -26,7 +26,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Items.Weapons.Bard
 
         public override void SetBardDefaults()
         {
-            Item.damage = 100;
+            Item.damage = 80;
             InspirationCost = 2;
             Item.width = 61;
             Item.height = 33;
