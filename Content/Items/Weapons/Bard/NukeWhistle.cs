@@ -43,7 +43,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Items.Weapons.Bard
             Item.shoot = ModContent.ProjectileType<NukeMissile>();
             // Item.Size = new Vector2(38, 31);
             Item.autoReuse = true;
-            Item.damage = 800;
+            Item.damage = 1000;
             Item.knockBack = 4f;
             Item.noMelee = true;
             Item.UseSound = ThoriumSounds.Whistle_Sound;
