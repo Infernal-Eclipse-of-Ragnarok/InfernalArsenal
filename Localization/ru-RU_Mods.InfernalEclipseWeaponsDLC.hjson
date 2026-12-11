@@ -893,6 +893,11 @@ Items: {
 			This effect must recharge for 15 seconds after protecting you
 			''' */
 	}
+
+	HuntersBow: {
+		// Tooltip: ""
+		// DisplayName: Hunters Bow
+	}
 }
 
 ItemTooltip: {
@@ -1133,6 +1138,9 @@ Projectiles: {
 	// HolyFlailCorePro.DisplayName: Holy Flail Core
 	// HolyFlailFire.DisplayName: Holy Fire
 	// TerraOrb.DisplayName: Terra Orb
+	// DragonPiercerHoldout.DisplayName: Dragon Piercer Holdout
+	// HuntersArrow.DisplayName: Hunters Arrow
+	// HuntersComboArrow.DisplayName: Hunters Combo Arrow
 }
 
 Buffs: {

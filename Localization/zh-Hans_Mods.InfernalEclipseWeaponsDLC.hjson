@@ -933,37 +933,9 @@ Items: {
 			'''
 	}
 
-	RGBMurasama: {
-		DisplayName: RGB鬼妖村正
-		Tooltip:
-			'''
-			一把高频剑，即使是最强大的怪物也能干净利落地切碎
-			第三段斩击会造成巨量伤害
-			杀死神明吞噬者来证明你的价值才能拔出此剑
-			“这套灯光花了我三千刀”
-			'''
-	}
-
-	EvilPumpkin: {
-		DisplayName: 邪恶南瓜法杖
-		Tooltip: 召唤一个能够不断再生的邪恶南瓜仆从，该仆从在接触敌人时会爆炸
-	}
-
-	JollyTune: {
-		DisplayName: 欢愉颂曲
-		Tooltip:
-			'''
-			召唤围绕你旋转的音符
-			召唤第8个音符时，所有音符将向外发射并追踪敌人
-			成功在计时区域击中会不断增加它的伤害和咒音增幅等级
-			错失节拍会大幅降低这些加成并消耗10点灵感值
-			这些加成在切换武器后仍会保留，但若不是你激活的武器，加成会逐渐消散
-			'''
-	}
-
-	PrismaGorgon: {
-		DisplayName: 棱晶蛇发女妖
-		Tooltip: "{$CommonItemTooltip.PercentChanceToSaveAmmo}"
+	HuntersBow: {
+		// Tooltip: ""
+		// DisplayName: Hunters Bow
 	}
 }
 
@@ -1042,7 +1014,6 @@ ItemTooltip: {
 		cat: StarlightCat
 		Goldsock: Goldsockz2
 		paradox: Imagiknight_Parad0xical
-		orpheus: Imagiknight Orpheus
 		Arkangel: Arkangel
 	}
 
@@ -1206,14 +1177,9 @@ Projectiles: {
 	HolyFlailCorePro.DisplayName: 神圣连枷核心
 	HolyFlailFire.DisplayName: 亵渎圣火
 	TerraOrb.DisplayName: 泰拉法球
-	ArckaneStaffHoldout.DisplayName: 奥能法杖
-	ArckaneGemPro.DisplayName: 奥能水晶
-	ArckaneScythe1Pro.DisplayName: 奥能之镰
-	ArckaneScythe2Pro.DisplayName: 奥能之镰
-	EvilPumpkinMinion.DisplayName: 邪恶南瓜仆从
-	JollyTunePro.DisplayName: 欢乐颂
-	PrismaGorgonExplosion.DisplayName: 棱晶蛇发女妖爆炸
-	PrismaGorgonLaser.DisplayName: 棱晶蛇发女妖激光
+	// DragonPiercerHoldout.DisplayName: Dragon Piercer Holdout
+	// HuntersArrow.DisplayName: Hunters Arrow
+	// HuntersComboArrow.DisplayName: Hunters Combo Arrow
 }
 
 Buffs: {
@@ -1273,11 +1239,6 @@ Buffs: {
 			火系 - 50 DPS
 			减缓7.5%敌怪速度
 			'''
-	}
-
-	EvilPumpkinBuff: {
-		DisplayName: 邪恶南瓜
-		Description: 一批诡异的作物正在攻击你的敌人
 	}
 }
 
