@@ -1067,6 +1067,11 @@ Items: {
 			''' */
 		// DuplicationTooltip: "{0}% of your thrower damage is duplicated"
 	}
+
+	HuntersBow: {
+		// DisplayName: Hunters Bow
+		// Tooltip: ""
+	}
 }
 
 ItemTooltip: {
@@ -1336,6 +1341,9 @@ Projectiles: {
 	// SusLookingEggPro.DisplayName: Sus Looking Egg Pro
 	// CercropiaMoth.DisplayName: Cercropia Moth
 	// HolyExplosion.DisplayName: Holy Explosion
+	// DragonPiercerHoldout.DisplayName: Dragon Piercer Holdout
+	// HuntersArrow.DisplayName: Hunters Arrow
+	// HuntersComboArrow.DisplayName: Hunters Combo Arrow
 }
 
 Buffs: {
