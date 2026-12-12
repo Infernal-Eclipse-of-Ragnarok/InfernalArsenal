@@ -209,7 +209,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RangedPro
             Vector2 nockPos = drawPos + Projectile.velocity * MathHelper.Lerp(-6f, -18f, ChargeProgress);
             Color arrowColor = Color.Lerp(lightColor, Color.White, ChargeProgress);
 
-            Main.EntitySpriteDraw(arrowTex, nockPos, null, arrowColor, Projectile.rotation, arrowOrigin, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(arrowTex, nockPos, null, arrowColor, Projectile.rotation, arrowOrigin, Projectile.scale / 1.25f, SpriteEffects.None, 0);
 
             return false;
         }

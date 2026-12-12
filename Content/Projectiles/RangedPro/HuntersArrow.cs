@@ -72,6 +72,27 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RangedPro
             }
         }
 
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+        {
+            Vector2 direction = Projectile.velocity.SafeNormalize(Vector2.UnitX);
+
+            float length = 100 * Projectile.scale;
+
+            Vector2 start = Projectile.Center - direction * (length * 0.5f);
+            Vector2 end = Projectile.Center + direction * (length * 0.5f);
+
+            float collisionPoint = 0f;
+
+            return Collision.CheckAABBvLineCollision(
+                targetHitbox.TopLeft(),
+                targetHitbox.Size(),
+                start,
+                end,
+                Projectile.height * Projectile.scale,
+                ref collisionPoint
+            );
+        }
+
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             DrillTimer = 8f;
@@ -88,6 +109,8 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RangedPro
                 Dust d = Dust.NewDustPerfect(Projectile.Center, dustType, sparkVel, Scale: 1.3f);
                 d.noGravity = true;
             }
+
+            Projectile.damage -= Projectile.damage / 20;
         }
 
         public override void OnKill(int timeLeft)

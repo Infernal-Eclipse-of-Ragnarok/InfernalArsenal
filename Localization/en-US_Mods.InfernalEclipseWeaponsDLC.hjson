@@ -766,7 +766,7 @@ Items: {
 		Tooltip:
 			'''
 			Increases maximum inspiration by 5
-			15% increased symphonic damage
+			10% increased symphonic damage
 			Increases the duration of your symphonic empowerments by 3 seconds
 			Increases the level of empowerments you apply to yourself and others by 2
 			Increases empowerment range
@@ -1113,8 +1113,16 @@ Items: {
 	}
 
 	HuntersBow: {
-		DisplayName: Hunters Bow
-		Tooltip: ""
+		DisplayName: Hunter's Bow
+		Tooltip:
+			'''
+			Fires one, two then three arrows in a combo
+			Holding down <right> will aim the bow and fire a dragon piercer arrow when fully charged
+			After firing a dragon piercer arrow, empower the bow for 10 seconds
+			While empowered, deal 25% additional damage and fire an additional spread of 5 arrows at the end of your combo
+			Converts wooden arrows into hunter arrows
+			Hunter arrows cycle between close-range, paralysis and poison coatings after every dragon piercer arrow
+			'''
 	}
 }
 
@@ -1200,6 +1208,7 @@ ItemTooltip: {
 		Soopns: Soopns
 		RPG: NotRPGHealthbar
 		Renavo: Renavo
+		Yeetus: Sir_Yeetus_III
 	}
 
 	Cooldowns: {

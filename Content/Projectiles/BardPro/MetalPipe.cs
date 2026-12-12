@@ -14,8 +14,6 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.BardPro
 {
     public class MetalPipe : BardProjectile
     {
-        public override BardInstrumentType InstrumentType => BardInstrumentType.Percussion;
-
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 5;

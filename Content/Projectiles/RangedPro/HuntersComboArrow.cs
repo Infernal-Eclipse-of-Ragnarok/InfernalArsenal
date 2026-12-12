@@ -1,10 +1,14 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using ThoriumMod.Buffs;
+using ThoriumMod.Empowerments;
 
 namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RangedPro
 {
@@ -13,6 +17,9 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RangedPro
         public override string Texture => "InfernalEclipseWeaponsDLC/Content/Projectiles/RangedPro/HuntersArrow";
 
         private bool IsEmpowered => Projectile.ai[0] == 1f;
+        private int CoatingID => (int)Projectile.ai[1];
+        private int CloseRangeDamage;
+        private bool CloseRangeLeft = false;
 
         public override void SetDefaults()
         {
@@ -24,6 +31,18 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RangedPro
             Projectile.timeLeft = 240;
             Projectile.tileCollide = true;
             Projectile.arrow = true;
+
+            Projectile.scale = 0.75f;
+        }
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (CoatingID == 0)
+            {
+                CloseRangeDamage = (int)MathF.Round(Projectile.damage * 0.2f);
+                Projectile.damage += CloseRangeDamage;
+            }
+            base.OnSpawn(source);
         }
 
         public override void AI()
@@ -41,6 +60,26 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RangedPro
                     d.noGravity = true;
                 }
             }
+
+            if (CoatingID == 0 && Projectile.timeLeft < 225 && CloseRangeLeft == false)
+            {
+                Projectile.damage -= CloseRangeDamage;
+                CloseRangeLeft = true;
+            }
+        }
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (CoatingID == 1)
+            {
+                target.AddBuff(ModContent.BuffType<Stunned>(), 30);
+            }
+            else if (CoatingID == 2)
+            {
+                target.AddBuff(BuffID.Venom, 120);
+            }
+
+            base.OnHitNPC(target, hit, damageDone);
         }
 
         public override void OnKill(int timeLeft)
@@ -82,7 +121,18 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RangedPro
                     0);
             }
 
-            Color arrowColor = IsEmpowered ? Color.Lerp(lightColor, Color.White, 0.65f) : lightColor;
+            Color coatingColor = Color.White;
+
+            if (CoatingID == 1)
+            {
+                coatingColor = Color.Khaki;
+            }
+            else if (CoatingID == 2)
+            {
+                coatingColor = Color.Plum;
+            }
+
+            Color arrowColor = IsEmpowered ? Color.Lerp(lightColor, coatingColor, 0.65f) : coatingColor;
 
             Main.EntitySpriteDraw(
                 tex,
@@ -90,7 +140,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Projectiles.RangedPro
                 null,
                 arrowColor,
                 Projectile.rotation,
-                tex.Size() * 0.5f,
+                new Vector2(tex.Width * 1f, tex.Height * 0.5f),
                 Projectile.scale,
                 SpriteEffects.None,
                 0);

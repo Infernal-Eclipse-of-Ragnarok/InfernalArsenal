@@ -763,7 +763,7 @@ Items: {
 		Tooltip:
 			'''
 			最大灵感值提高5
-			音波伤害提高15%
+			音波伤害提高10%
 			你的咒音增幅持续时间延长3秒
 			你施加的咒音增幅等级提高2
 			提高咒音增幅范围
@@ -1102,8 +1102,15 @@ Items: {
 	}
 
 	HuntersBow: {
-		// DisplayName: Hunters Bow
-		// Tooltip: ""
+		// DisplayName: Hunter's Bow
+		/* Tooltip:
+			'''
+			Fires one, two then three arrows in a combo
+			Holding down <right> will aim the bow and fire a dragon piercer arrow when fully charged
+			After firing a dragon piercer arrow, also fire a spread of 5 arrows at the end of your combo
+			Converts wooden arrows into hunter arrows
+			Hunter arrows cycle between close-range, paralysis and poison coatings after every dragon piercer arrow
+			''' */
 	}
 }
 
@@ -1189,6 +1196,7 @@ ItemTooltip: {
 		// Soopns: Soopns
 		// RPG: NotRPGHealthbar
 		// Renavo: Renavo
+		// Yeetus: Sir_Yeetus_III
 	}
 
 	Cooldowns: {

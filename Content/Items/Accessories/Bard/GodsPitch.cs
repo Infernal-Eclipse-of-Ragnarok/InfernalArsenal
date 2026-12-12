@@ -39,7 +39,7 @@ namespace InfernalEclipseWeaponsDLC.Content.Items.Accessories.Bard
         {
             ThoriumPlayer thoriumPlayer = player.GetThoriumPlayer();
 
-            player.GetDamage(ThoriumDamageBase<BardDamage>.Instance) += 0.15f;
+            player.GetDamage(ThoriumDamageBase<BardDamage>.Instance) += 0.1f;
             //player.GetAttackSpeed(ThoriumDamageBase<BardDamage>.Instance) += 0.1f;
 
             thoriumPlayer.bardResourceMax2 += 5;
